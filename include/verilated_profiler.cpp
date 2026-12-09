@@ -204,6 +204,17 @@ void VlExecutionProfiler::dump(const char* filenamep, uint64_t tickEnd)
                 fprintf(fp, " predictCost %u\n", payload.m_predictCost);
                 break;
             }
+            case VlExecutionRecord::Type::DEPENDENCY_WAIT_BEGIN:
+            case VlExecutionRecord::Type::DEPENDENCY_WAIT_END: {
+                const auto& payload = er.m_payload.dependencyWait;
+                fprintf(fp, " cpu %u", payload.m_cpu);
+                if (er.m_type == VlExecutionRecord::Type::DEPENDENCY_WAIT_BEGIN) {
+                    fprintf(fp, " consumer %u producer %u", payload.m_consumerId,
+                            payload.m_producerId);
+                }
+                fprintf(fp, "\n");
+                break;
+            }
             case VlExecutionRecord::Type::THREAD_SCHEDULE_WAIT_BEGIN:
             case VlExecutionRecord::Type::THREAD_SCHEDULE_WAIT_END: {
                 const auto& payload = er.m_payload.threadScheduleWait;

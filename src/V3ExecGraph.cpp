@@ -927,19 +927,24 @@ void addMTaskToFunction(const ThreadSchedule& schedule, const uint32_t threadId,
     // thread, for the latest position needed, unless an earlier wait in this thread function
     // already covered it.
     const string progress = "vlSymsp->__Vm_schedule_progress_" + tag;
-    std::map<uint32_t, uint32_t> need;  // Producing thread -> position to wait for
+    // Producing thread -> latest predecessor to wait for. Keeping the predecessor, rather than
+    // only its position, lets execution profiling identify the dependency that caused the wait.
+    std::map<uint32_t, const ExecMTask*> need;
     for (const V3GraphEdge& edge : mtaskp->inEdges()) {
         const ExecMTask* const prevp = edge.fromp()->as<ExecMTask>();
         if (schedule.threadId(prevp) == threadId || !schedule.contains(prevp)) continue;
-        uint32_t& pos = need[schedule.threadId(prevp)];
-        pos = std::max(pos, ThreadSchedule::threadPos(prevp));
+        const uint32_t producerThread = schedule.threadId(prevp);
+        const ExecMTask*& latestp = need[producerThread];
+        if (!latestp || ThreadSchedule::threadPos(prevp) > ThreadSchedule::threadPos(latestp)) {
+            latestp = prevp;
+        }
     }
     for (auto it = need.begin(); it != need.end();) {
         uint32_t& done = waited[it->first];
-        if (it->second <= done) {
+        if (ThreadSchedule::threadPos(it->second) <= done) {
             it = need.erase(it);
         } else {
-            done = it->second;
+            done = ThreadSchedule::threadPos(it->second);
             ++it;
         }
     }
@@ -948,9 +953,18 @@ void addMTaskToFunction(const ThreadSchedule& schedule, const uint32_t threadId,
             addCStmt("VL_EXEC_TRACE_ADD_RECORD(vlSymsp).threadScheduleWaitBegin();");
         }
         for (const auto& pair : need) {
+            const ExecMTask* const producerp = pair.second;
+            if (v3Global.opt.profExec()) {
+                addCStmt("VL_EXEC_TRACE_ADD_RECORD(vlSymsp).dependencyWaitBegin("
+                         + std::to_string(mtaskp->id()) + ", " + std::to_string(producerp->id())
+                         + ");");
+            }
             addCStmt(progress + ".waitFor(" + std::to_string(pair.first) + ", "
-                     + std::to_string(pair.second) + ");");
+                     + std::to_string(ThreadSchedule::threadPos(producerp)) + ");");
             V3Stats::addStatSum("Optimizations, Thread progress waits", 1);
+            if (v3Global.opt.profExec()) {
+                addCStmt("VL_EXEC_TRACE_ADD_RECORD(vlSymsp).dependencyWaitEnd();");
+            }
         }
         if (v3Global.opt.profExec()) {
             addCStmt("VL_EXEC_TRACE_ADD_RECORD(vlSymsp).threadScheduleWaitEnd();");

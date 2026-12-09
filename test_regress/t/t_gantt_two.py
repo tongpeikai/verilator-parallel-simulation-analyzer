@@ -32,6 +32,10 @@ test.execute(all_run_flags=[
     " +verilator+prof+exec+file+" + test.obj_dir + "/profile_exec.dat",
     " +verilator+prof+vlt+file+" + test.obj_dir + "/profile.vlt"])   # yapf:disable
 
+if test.vltmt:
+    test.file_grep(test.obj_dir + "/profile_exec.dat",
+                   r'VLPROFEXEC DEPENDENCY_WAIT_BEGIN \d+ cpu \d+ consumer \d+ producer \d+')
+
 gantt_log = test.obj_dir + "/gantt.log"
 
 # The profiling data goes direct to the runtime's STDOUT

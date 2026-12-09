@@ -1,0 +1,4 @@
+experiment_id,stage,date,variant,workload,threads,status,command,exit_code,result_path,notes
+S0-001,0,2026-12-09,upstream,snapshot-tree-compare,1,PASS,"diff -qr snapshot commit-9cc4d2c1",1,/tmp/pgcps_exact_diff.txt,"One generated golden differs; all other files match"
+S0-002,0,2026-12-09,environment,dependency-install,1,BLOCKED,"sudo apt-get install ...",,"reports/ENVIRONMENT_REPORT.md","Interactive sudo password required"
+

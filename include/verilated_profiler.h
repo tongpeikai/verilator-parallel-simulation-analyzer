@@ -62,6 +62,8 @@ VL_ATTR_ALWINLINE QData VL_CPU_TICK() {
     _VL_FOREACH_APPLY(macro, SECTION_POP) \
     _VL_FOREACH_APPLY(macro, MTASK_BEGIN) \
     _VL_FOREACH_APPLY(macro, MTASK_END) \
+    _VL_FOREACH_APPLY(macro, DEPENDENCY_WAIT_BEGIN) \
+    _VL_FOREACH_APPLY(macro, DEPENDENCY_WAIT_END) \
     _VL_FOREACH_APPLY(macro, THREAD_SCHEDULE_WAIT_BEGIN) \
     _VL_FOREACH_APPLY(macro, THREAD_SCHEDULE_WAIT_END) \
     _VL_FOREACH_APPLY(macro, EXEC_GRAPH_BEGIN) \
@@ -99,6 +101,11 @@ class VlExecutionRecord final {
         } mtaskEnd;
         struct {
             uint32_t m_cpu;  // Executing CPU id
+            uint32_t m_consumerId;  // MTask blocked by the dependency
+            uint32_t m_producerId;  // MTask satisfying the dependency
+        } dependencyWait;
+        struct {
+            uint32_t m_cpu;  // Executing CPU id
         } threadScheduleWait;
     };
 
@@ -130,6 +137,16 @@ public:
     void mtaskEnd(uint32_t predictCost) {
         m_payload.mtaskEnd.m_predictCost = predictCost;
         m_type = Type::MTASK_END;
+    }
+    void dependencyWaitBegin(uint32_t consumerId, uint32_t producerId) {
+        m_payload.dependencyWait.m_cpu = VlOs::getcpu();
+        m_payload.dependencyWait.m_consumerId = consumerId;
+        m_payload.dependencyWait.m_producerId = producerId;
+        m_type = Type::DEPENDENCY_WAIT_BEGIN;
+    }
+    void dependencyWaitEnd() {
+        m_payload.dependencyWait.m_cpu = VlOs::getcpu();
+        m_type = Type::DEPENDENCY_WAIT_END;
     }
     void threadScheduleWaitBegin() {
         m_payload.threadScheduleWait.m_cpu = VlOs::getcpu();

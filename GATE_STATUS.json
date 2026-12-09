@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-09T23:00:00+08:00",
+  "upstream_sha": "9cc4d2c195ce26dbb23060875766aa371846ea10",
+  "stages": {
+    "stage_0": {"status": "PASS"},
+    "stage_1": {"status": "PASS"},
+    "stage_2": {"status": "PASS"},
+    "stage_3": {"status": "PASS"},
+    "stage_4": {"status": "PASS"},
+    "stage_5": {"status": "NOT_RUN"},
+    "stage_6": {"status": "NOT_RUN"},
+    "stage_7": {"status": "NOT_RUN"},
+    "stage_8": {"status": "NOT_RUN"},
+    "stage_9": {"status": "PARTIAL", "reason": "representative tests only"},
+    "stage_10": {"status": "PARTIAL", "reason": "wavediff download stalled; gersemi absent; targeted C++ format clean"},
+    "stage_11": {"status": "IN_PROGRESS"},
+    "stage_12": {"status": "NOT_RUN"}
+  }
+}
+
