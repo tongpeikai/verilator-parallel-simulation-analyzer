@@ -11,4 +11,3 @@ The source snapshot and this commit contain 11,818 files. A recursive comparison
 The newer clone HEAD was not selected because it contained 79 tree differences relative to the audited snapshot. The fixed commit is therefore the closest verified and effectively exact baseline. No commit identity was invented.
 
 The remote named `upstream` is fetch-only for normal use; its push URL is set to `DISABLED`.
-

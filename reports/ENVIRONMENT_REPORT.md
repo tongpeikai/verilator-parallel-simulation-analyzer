@@ -23,4 +23,3 @@ sudo apt-get install autoconf flex bison help2man libfl-dev gdb clang cppcheck
 ```
 
 Before confirmation, inspect `apt-get --simulate install ...` and the displayed download size. The expected package set is far below the 5 GB project limit, but the actual package manager output remains authoritative.
-

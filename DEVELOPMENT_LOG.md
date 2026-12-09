@@ -17,4 +17,3 @@
 - Added `verilator_pgcps` and a deterministic analyzer regression.
 - Passed profiler, PGO-thread, and thread-nondeterminism regressions.
 - Recorded missing `wavediff` and `clang-format-21` as environment limitations.
-

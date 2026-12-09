@@ -9,4 +9,3 @@
 - Safety decision: do not bypass sudo or alter WSL authentication.
 - Workaround: attempt the existing CMake/GCC toolchain and continue source-only evidence collection.
 - Resolution: the user must perform one interactive dependency installation if the CMake path is insufficient.
-

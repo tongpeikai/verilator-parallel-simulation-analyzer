@@ -115,4 +115,3 @@ be attempted.
 
 Do not claim a general speedup: this phase adds observability and diagnosis, not
 a new scheduler. Explain the exact files, invariants, tests, and measured example.
-

@@ -69,4 +69,3 @@ Default builds emit no additional runtime calls. With `--prof-exec`, every
 executed cross-thread dependency wait adds two fixed-size trace records. PGCPS
 does not change dependency selection, thread assignment, synchronization, or
 simulation values.
-

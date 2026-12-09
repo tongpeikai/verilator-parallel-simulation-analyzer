@@ -60,4 +60,3 @@ The repository retains the upstream Verilator history and LGPL-3.0-only OR
 Artistic-2.0 licensing. New files carry SPDX headers where applicable. The
 development baseline is upstream commit
 `9cc4d2c195ce26dbb23060875766aa371846ea10`.
-

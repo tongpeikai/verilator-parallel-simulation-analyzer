@@ -27,4 +27,3 @@ Updated: 2026-12-09 (Asia/Shanghai)
 - Ubuntu's available clang-format 20.1.2 was installed in user space and exposed
   as a local compatibility command; the repository's full format target still
   stops at missing `gersemi`. Targeted C++ dry-run formatting is clean.
-
